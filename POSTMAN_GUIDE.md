@@ -1,66 +1,39 @@
-## Postman Demo Guide (E-Governance Mini Blockchain)
+## Postman Demo Guide
 
-### 0) Start the server
-Run one of these:
+### Start the server
 
 ```bash
-cd /Users/amoswelike/projects/blockchain
 ./.venv/bin/python app.py
 ```
 
-Or:
-
-```bash
-cd /Users/amoswelike/projects/blockchain
-./run_demo.sh
-```
-
-Server base URL:
+Base URL:
 - `http://127.0.0.1:5000`
 
 ---
 
-## Recommended Postman setup
+## Postman environment (optional)
 
-### 1) Create a Postman Environment (optional but clean)
-- **Environment name**: `E-Gov Blockchain (Local)`
-- **Variable**: `baseUrl`
-- **Initial value**: `http://127.0.0.1:5000`
-- **Current value**: `http://127.0.0.1:5000`
-
-Then use `{{baseUrl}}` in request URLs.
+Create an environment variable:
+- `baseUrl` = `http://127.0.0.1:5000`
 
 ---
 
-## Requests to create in a Collection
+## Requests
 
-### 1) View blockchain (Transparency)
-- **Method**: `GET`
-- **URL**: `{{baseUrl}}/api/chain`
-- **Headers**: none
-
-What to point out:
-- `length`
-- `chain[]` blocks include `hash`, `previous_hash`, `nonce`, `record`
-- `verification.valid` should be `true`
+### View chain
+- `GET {{baseUrl}}/api/chain`
 
 ---
 
-### 2) Verify chain (Integrity / Immutability check)
-- **Method**: `GET`
-- **URL**: `{{baseUrl}}/api/verify`
-
-Expected response:
-- `{ "valid": true }` (until you tamper)
+### Verify chain
+- `GET {{baseUrl}}/api/verify`
 
 ---
 
-### 3) Add land title record (Traceability / Audit trail)
-- **Method**: `POST`
-- **URL**: `{{baseUrl}}/api/records`
-- **Headers**:
-  - `Content-Type: application/json`
-- **Body** → `raw` → `JSON`:
+### Add land title record
+- `POST {{baseUrl}}/api/records`
+- Header: `Content-Type: application/json`
+- Body (raw JSON):
 
 ```json
 {
@@ -71,7 +44,7 @@ Expected response:
 }
 ```
 
-Send again with an ownership transfer:
+Send again (transfer):
 
 ```json
 {
@@ -82,19 +55,12 @@ Send again with an ownership transfer:
 }
 ```
 
-What to point out:
-- Response contains the mined `block`
-- `block.hash` starts with `00` (PoW difficulty=2)
-- `block.previous_hash` links to the previous block
-
 ---
 
-### 4) Add another e-governance record (Breadth)
-- **Method**: `POST`
-- **URL**: `{{baseUrl}}/api/records`
-- **Headers**:
-  - `Content-Type: application/json`
-- **Body** → `raw` → `JSON`:
+### Add another record type
+- `POST {{baseUrl}}/api/records`
+- Header: `Content-Type: application/json`
+- Body (raw JSON):
 
 ```json
 {
@@ -103,47 +69,20 @@ What to point out:
 }
 ```
 
-You can also try:
+---
 
-```json
-{
-  "record_type": "birth_registration",
-  "details": "Birth Certificate #8790 registered for Baby Amina."
-}
-```
+### Search (audit trail)
+- By plot:
+  - `GET {{baseUrl}}/api/records/search?record_type=land_title&plot_number=Plot%2022,%20Mukono`
+- By owner:
+  - `GET {{baseUrl}}/api/records/search?record_type=land_title&owner_name=Sarah`
 
 ---
 
-### 5) Search records (Traceability)
-- **Method**: `GET`
-- **URL**:
-  - By plot: `{{baseUrl}}/api/records/search?record_type=land_title&plot_number=Plot%2022,%20Mukono`
-  - By owner: `{{baseUrl}}/api/records/search?record_type=land_title&owner_name=Sarah`
+## Tamper demo
 
-Expected response:
-- `count`
-- `results[]` includes `block_index` and the stored `record`
-
----
-
-## “Tamper Proof” demo (Immutability)
-
-### 1) Create a valid chain first
-Use the `POST /api/records` requests a few times, then confirm:
-- `GET /api/verify` returns `valid: true`
-
-### 2) Tamper the stored chain file
-1. Stop the server (Ctrl+C).
-2. Edit: `data/chain.json`
-3. Change any old record text (e.g., owner name “Sarah” → “Eve”).
-4. Start the server again.
-
-### 3) Verify after tampering
-Run in Postman:
-- `GET {{baseUrl}}/api/verify`
-
-Expected result:
-- `valid: false`
-- A `reason` like “Block hash mismatch (data tampered)”
+1. Add 2–3 records.
+2. Edit `data/chain.json` (change any old `record` text or `hash`).
+3. `GET {{baseUrl}}/api/verify` should return `valid: false`.
 
 

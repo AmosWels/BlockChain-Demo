@@ -1,31 +1,22 @@
-## Guided Classroom Demo (5–8 minutes)
-
-### Goal
-Demonstrate how blockchain concepts apply to e-governance records:
-- **Integrity** (hash links)
-- **Immutability** (tamper detection)
-- **Transparency** (viewable chain)
-- **Traceability** (audit trail / search)
+## Demo script (classroom)
 
 ---
 
-## Demo A — Web Dashboard (recommended)
+## Web demo
 
 ### 1) Start the app
 
 ```bash
-cd /Users/amoswelike/projects/blockchain
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-python app.py
+python -m pip install -r requirements.txt
+./.venv/bin/python app.py
 ```
 
 Open:
 - `http://127.0.0.1:5000`
 
-### 2) Add land title records (traceability)
-Add these two records (same plot, two ownership events):
+### 2) Add land title records (same plot)
 
 1) Land title:
 - Owner: John
@@ -37,39 +28,22 @@ Add these two records (same plot, two ownership events):
 - Plot: Plot 22, Mukono
 - Transaction: Transferred from John to Sarah
 
-Point out:
-- Each click **mines a new block**
-- Hashes start with zeros (PoW)
-- Each block stores `previous_hash` (chain linking)
+Point out: `hash`, `previous_hash`, `nonce`.
 
 ### 3) Add a non-land e-gov record (breadth)
 Change record type to `business_license` and set:
 - Details: Business License #1023 issued to Kato Bakery.
 
-### 4) Verify chain (should pass)
-Click **Verify**.
+### 4) Verify
+Click **Verify** (valid should be true).
 
-Explain:
-- The app recomputes each block hash and checks link consistency.
-
-### 5) Tamper demo (immutability)
-1. Stop the server (`Ctrl+C`).
-2. Edit the file `data/chain.json` and change ANY record text (e.g. change “Sarah” to “Eve”).
-3. Start server again:
-
-```bash
-python app.py
-```
-
-4. Click **Verify** → it should fail with a reason like:
-- “Block hash mismatch (data tampered)”
-
-Your key line:
-> “If you change a past record, the block hash changes and the chain breaks — that’s the tamper evidence.”
+### 5) Tamper demo
+1. Edit `data/chain.json` and change any old `record` text or any `hash`.
+2. In the UI: **Refresh chain** → **Verify** (should be invalid).
 
 ---
 
-## Demo B — API (if you want to show endpoints)
+## API demo (optional)
 
 ### 1) Add a land record
 
@@ -93,11 +67,11 @@ curl -s "http://127.0.0.1:5000/api/records/search?record_type=land_title&plot_nu
 
 ---
 
-## Optional “extra marks” knobs
-- Increase PoW difficulty (slower mining, stronger “rewriting history is expensive” message):
+## Optional
+Increase PoW difficulty:
 
 ```bash
-DIFFICULTY=3 python app.py
+DIFFICULTY=3 ./.venv/bin/python app.py
 ```
 
 
