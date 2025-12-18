@@ -33,6 +33,13 @@ python -m pip install -r requirements.txt
 python app.py
 ```
 
+### Or run with the script
+
+```bash
+chmod +x run_demo.sh
+./run_demo.sh
+```
+
 Open the dashboard in your browser:
 
 - `http://127.0.0.1:5000`
