@@ -1,4 +1,4 @@
-## Simple Blockchain Application for E-Governance (Academic Mini-Prototype)
+## Simple Blockchain Application(Prototype) for E-Governance
 
 **Concept**: Blockchain-Based Public Records Register (land titles + other records).
 
