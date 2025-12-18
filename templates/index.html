@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>E-Gov Mini Blockchain • Public Records Register</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="brand">
+        <div class="logo">BC</div>
+        <div>
+          <div class="title">Blockchain-Based Public Records Register</div>
+          <div class="subtitle">
+            Difficulty: <strong>{{ difficulty }}</strong> • Storage:
+            <code>{{ chain_path }}</code>
+          </div>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="refreshBtn" class="btn">Refresh chain</button>
+        <button id="verifyBtn" class="btn btn-secondary">Verify</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section class="panel">
+      <h2>Add a Record</h2>
+      <p class="muted">
+        Use <strong>land_title</strong> to demonstrate traceability (ownership
+        audit). Use other types for broader e-governance.
+      </p>
+
+      <form id="recordForm" class="form">
+        <label>
+          Record type
+          <select name="record_type" id="record_type">
+            <option value="land_title" selected>land_title (Land Ownership)
+            </option>
+            <option value="business_license">business_license</option>
+            <option value="birth_registration">birth_registration</option>
+            <option value="death_registration">death_registration</option>
+            <option value="procurement">procurement</option>
+            <option value="service_request">service_request</option>
+          </select>
+        </label>
+
+        <div id="landFields" class="grid">
+          <label>
+            Owner name
+            <input name="owner_name" placeholder="Sarah" />
+          </label>
+          <label>
+            Plot number
+            <input name="plot_number" placeholder="Plot 22, Mukono" />
+          </label>
+          <label class="full">
+            Transaction
+            <input name="transaction"
+              placeholder="Transferred from John to Sarah" />
+          </label>
+        </div>
+
+        <div id="genericFields" class="hidden">
+          <label class="full">
+            Details
+            <textarea name="details" rows="3"
+              placeholder="Business License #1023 issued to Kato Bakery."></textarea>
+          </label>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Mine block (add
+          record)</button>
+      </form>
+
+      <div id="status" class="status"></div>
+
+      <h3 class="mt">Search Records (Audit Trail)</h3>
+      <p class="muted">
+        Search is case-insensitive. Use plot/owner for land title traceability.
+      </p>
+      <form id="searchForm" class="form">
+        <label>
+          Record type (optional)
+          <select name="record_type" id="search_record_type">
+            <option value="" selected>any</option>
+            <option value="land_title">land_title</option>
+            <option value="business_license">business_license</option>
+            <option value="birth_registration">birth_registration</option>
+            <option value="death_registration">death_registration</option>
+            <option value="procurement">procurement</option>
+            <option value="service_request">service_request</option>
+            <option value="genesis">genesis</option>
+          </select>
+        </label>
+
+        <div class="grid">
+          <label>
+            Plot number (optional)
+            <input name="plot_number" id="search_plot_number"
+              placeholder="Plot 22, Mukono" />
+          </label>
+          <label>
+            Owner name (optional)
+            <input name="owner_name" id="search_owner_name"
+              placeholder="Sarah" />
+          </label>
+        </div>
+
+        <div class="row">
+          <button class="btn btn-secondary" type="submit">Search</button>
+          <button id="clearSearchBtn" class="btn" type="button">Clear</button>
+        </div>
+      </form>
+
+      <div id="searchStatus" class="status hidden"></div>
+      <div id="searchResults" class="results"></div>
+
+      <h3 class="mt">Quick Demo: Tamper Detection</h3>
+      <ol class="muted">
+        <li>Add 2–3 records.</li>
+        <li>Open <code>data/chain.json</code> and edit any record text or any
+          <code>hash</code>.</li>
+        <li>Click <strong>Refresh chain</strong> → click <strong>Verify</strong>
+          (it should fail).</li>
+      </ol>
+    </section>
+
+    <section class="panel">
+      <div class="panelHead">
+        <h2>Blockchain</h2>
+        <div id="chainMeta" class="muted"></div>
+      </div>
+      <div id="chain" class="chain"></div>
+    </section>
+  </main>
+
+  <footer class="footer container muted">
+    Educational prototype: shows immutability, integrity (hash links),
+    transparency (view chain), and traceability (audit trail).
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+
+</html>

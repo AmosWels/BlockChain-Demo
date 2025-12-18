@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+env/
+.DS_Store
+
+# App data (we keep the directory, but ignore local chain file if you want)
+# Comment this line out if you want to version the demo chain file.
+data/chain.json
+
+
