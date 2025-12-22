@@ -52,7 +52,12 @@ function renderChain(container, payload) {
         el("code", { class: "v", text: b.previous_hash }),
       ]),
       el("div", { class: "kv" }, [
-        el("div", { class: "k muted", text: "nonce" }),
+        el("div", {
+          class: "k muted",
+          title:
+            "Nonce: A number changed during mining to find a hash starting with zeros (Proof of Work)",
+          text: "nonce",
+        }),
         el("code", { class: "v", text: String(b.nonce) }),
       ]),
       el("div", { class: "kv" }, [

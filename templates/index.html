@@ -121,14 +121,15 @@
       <div id="searchStatus" class="status hidden"></div>
       <div id="searchResults" class="results"></div>
 
-      <h3 class="mt">Quick Demo: Tamper Detection</h3>
+      <!-- <h3 class="mt">Quick Demo: Tamper Detection</h3>
       <ol class="muted">
         <li>Add 2–3 records.</li>
         <li>Open <code>data/chain.json</code> and edit any record text or any
-          <code>hash</code>.</li>
+          <code>hash</code>.
+        </li>
         <li>Click <strong>Refresh chain</strong> → click <strong>Verify</strong>
           (it should fail).</li>
-      </ol>
+      </ol> -->
     </section>
 
     <section class="panel">
@@ -136,16 +137,34 @@
         <h2>Blockchain</h2>
         <div id="chainMeta" class="muted"></div>
       </div>
+      <p class="muted" style="font-size: 11px; margin-bottom: 10px;">
+        <strong>Note:</strong> <code>nonce</code> is a number that miners change
+        to find a hash starting with zeros (Proof of Work). Hover over "nonce"
+        in any block for details.
+      </p>
       <div id="chain" class="chain"></div>
     </section>
   </main>
 
   <footer class="footer container muted">
-    Educational prototype: shows immutability, integrity (hash links),
-    transparency (view chain), and traceability (audit trail).
+    <div class="footer-content">
+      <div class="footer-main">
+        AMOS WELIKE | METS 7103 EMERGING TRENDS IN E-GOVERNANCE |
+        BLOCKCHAIN-BASED PUBLIC RECORDS REGISTER | MAKERERE UNIVERSITY | <span
+          id="currentYear">2025</span>
+      </div>
+      <div class="footer-copyright">
+        &copy; <span id="copyrightYear">2025</span> Amos Welike. All rights
+        reserved.
+      </div>
+    </div>
   </footer>
 
   <script src="/static/app.js"></script>
+  <script>
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+    document.getElementById('copyrightYear').textContent = new Date().getFullYear();
+  </script>
 </body>
 
 </html>
